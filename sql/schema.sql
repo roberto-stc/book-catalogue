@@ -4,8 +4,8 @@ DROP TABLE IF EXISTS loans;
 DROP TABLE IF EXISTS books;
 DROP TABLE IF EXISTS users;
 
--- One row per book.
 CREATE TABLE books (
+    
 id          INT AUTO_INCREMENT PRIMARY KEY,
 title       VARCHAR(200) NOT NULL,
 author      VARCHAR(150) NOT NULL,
@@ -13,19 +13,16 @@ genre       VARCHAR(50)  NOT NULL,
 year        INT          NOT NULL,
 isbn        VARCHAR(20),
 description TEXT,
-copies      INT          NOT NULL DEFAULT 1
+copies      INT          NOT NULL DEFAULT 1,
+shelf       VARCHAR(20)  NOT NULL DEFAULT ''
 );
 
--- Site users. We never store the real password, only a scrambled "hash"
--- made by PHP's password_hash(), so the column needs room for it.
 CREATE TABLE users (
 id       INT AUTO_INCREMENT PRIMARY KEY,
-username VARCHAR(50)  NOT NULL UNIQUE, 
+username VARCHAR(50)  NOT NULL UNIQUE,
 password VARCHAR(255) NOT NULL
 );
 
--- One row per loan (one copy lent to one person).
--- returned_date stays empty (NULL) until the book comes back.
 CREATE TABLE loans (
 id               INT AUTO_INCREMENT PRIMARY KEY,
 book_id          INT          NOT NULL,
@@ -37,12 +34,12 @@ returned_date    DATE         NULL,
 FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
 );
 
--- Sample books so the site has something to show and search.
+
 INSERT INTO books (title, author, genre, year, isbn, description) VALUES
     
 ('Project Hail Mary',        'Andy Weir',         'Sci-Fi',      2021, '9780593135204', 'A lone astronaut must save Earth.'),
-
-('The Ministry of Time',     'Kaliane Bradley',   'Sci-Fi',      2024, '9781668045145', 'Time-travel romance and spy thriller'),
+    
+('The Ministry of Time',     'Kaliane Bradley',   'Sci-Fi',      2024, '9781668045145', 'Time-travel romance and spy thriller.'),
     
 ('Some Desperate Glory',     'Emily Tesh',        'Sci-Fi',      2023, '9781250834980', 'A soldier questions everything she was raised to believe.'),
     
@@ -62,4 +59,4 @@ INSERT INTO books (title, author, genre, year, isbn, description) VALUES
     
 ('Atomic Habits',            'James Clear',       'Non-Fiction', 2018, '9780735211292', 'Small changes, remarkable results.'),
     
-('The Shining',              'Stephen King',      'Horror',      1977, '9780307743657', 'A family snowed in at a haunted hotel');
+('The Shining',              'Stephen King',      'Horror',      1977, '9780307743657', 'A family snowed in at a haunted hotel.');

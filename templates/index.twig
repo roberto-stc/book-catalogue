@@ -15,7 +15,8 @@
 <th>Author</th>
 <th>Genre</th>
 <th>Year</th>
-
+<th>Copies</th>
+<th>Available</th>
 <th>Actions</th>
 </tr>
 </thead>
@@ -27,6 +28,14 @@
 <td>{{ book.author|e }}</td>
 <td>{{ book.genre|e }}</td>
 <td>{{ book.year|e }}</td>
+<td>{{ book.copies|e }}</td>
+<td>
+{% if book.available > 0 %}
+<span class="badge text-bg-success">{{ book.available|e }}</span>
+{% else %}
+<span class="badge text-bg-secondary">None left</span>
+{% endif %}
+</td>
 <td>
 
 <a class="btn btn-sm btn-outline-secondary" href="edit.php?id={{ book.id|e('url') }}">Edit</a>

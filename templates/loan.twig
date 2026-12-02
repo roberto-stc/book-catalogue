@@ -1,0 +1,71 @@
+{% extends 'base.twig' %}
+{% block title %}Loans{% endblock %}
+{% block content %}
+
+<h1 class="mb-3">Loans</h1>
+
+<div class="card p-3 mb-4">
+<h2 class="h5 mb-3">Books borrowed right now</h2>
+{% if loans|length == 0 %}
+<p class="text-muted mb-0">No books are borrowed at the moment.</p>
+{% else %}
+<div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+<thead>
+<tr>
+<th>Book</th>
+<th>Borrower</th>
+<th>Phone or email</th>
+<th>Borrowed on</th>
+<th>Return by</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+{% for loan in loans %}
+<tr>
+<td>{{ loan.title|e }}</td>
+<td>{{ loan.borrower_name|e }}</td>
+<td>{{ loan.borrower_contact|e }}</td>
+<td>{{ loan.borrow_date|e }}</td>
+<td>{{ loan.due_date|e }}</td>
+<td><a class="btn btn-sm btn-primary" href="return.php?id={{ loan.id|e('url') }}">Returned</a></td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+</div>
+
+<div class="card p-3">
+<h2 class="h5 mb-3">Recently returned</h2>
+{% if returned|length == 0 %}
+<p class="text-muted mb-0">No books have been returned yet.</p>
+{% else %}
+<div class="table-responsive">
+<table class="table align-middle mb-0">
+<thead>
+<tr>
+<th>Book</th>
+<th>Borrower</th>
+<th>Borrowed on</th>
+<th>Returned on</th>
+</tr>
+</thead>
+<tbody>
+{% for loan in returned %}
+<tr>
+<td>{{ loan.title|e }}</td>
+<td>{{ loan.borrower_name|e }}</td>
+<td>{{ loan.borrow_date|e }}</td>
+<td>{{ loan.returned_date|e }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endif %}
+</div>
+
+{% endblock %}

@@ -7,6 +7,10 @@ if (!isset($_SESSION['username'])) {
 
 require 'db.php';
 require 'twig.php';
+
+// personal note: get every genre once (DISTINCT) to show as suggestions
+$genreQuery = $pdo->query("SELECT DISTINCT genre FROM books ORDER BY genre");
+$genres = $genreQuery->fetchAll(PDO::FETCH_COLUMN);
 $genre = '';
 if (isset($_GET['genre'])) {
     $genre = trim(strip_tags($_GET['genre']));
@@ -35,8 +39,10 @@ if ($searched) {
         $sql = $sql . " AND year = ?";
         $values[] = $year;
     }
+
     $query = $pdo->prepare($sql);
     $query->execute($values);
     $books = $query->fetchAll();
 }
-echo $twig->render('search.twig', ['books' => $books, 'genre' => $genre, 'year' => $year, 'searched' => $searched]);
+
+echo $twig->render('search.twig', ['books' => $books, 'genres' => $genres, 'genre' => $genre, 'year' => $year, 'searched' => $searched]);

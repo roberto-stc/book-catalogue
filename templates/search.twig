@@ -31,7 +31,12 @@
 <form class="row g-3 align-items-end" method="get" action="search.php">
 <div class="col-md-4">
 <label class="form-label" for="genre">Genre</label>
-<input class="form-control" type="text" id="genre" name="genre" value="{{ genre|e('html_attr') }}">
+<input class="form-control" type="text" id="genre" name="genre" list="genre-list" autocomplete="off" value="{{ genre|e('html_attr') }}">
+<datalist id="genre-list">
+{% for g in genres %}
+<option value="{{ g|e('html_attr') }}">
+{% endfor %}
+</datalist>
 </div>
 <div class="col-md-4">
 <label class="form-label" for="year">Year</label>

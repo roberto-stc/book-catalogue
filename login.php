@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+if (isset($_SESSION['username'])) {
+    header("Location: index.php");
+    exit;
+}
+
 require 'db.php';
 require 'twig.php';
 $message = "";
@@ -8,7 +14,6 @@ $username = "";
 if (isset($_POST['username'])) {
     $username = trim($_POST['username']);
     $password = $_POST['password'];
-
     $captcha = filter_input(INPUT_POST, 'captcha', FILTER_VALIDATE_INT);
     $sql = $pdo->prepare("SELECT * FROM users WHERE username = ?");
     $sql->execute([$username]);
@@ -24,6 +29,7 @@ if (isset($_POST['username'])) {
         $message = "Wrong username or password.";
     }
 }
+
 $num1 = rand(1, 10);
 $num2 = rand(1, 10);
 $_SESSION['captcha_answer'] = $num1 + $num2;

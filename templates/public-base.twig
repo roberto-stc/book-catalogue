@@ -14,7 +14,11 @@
 <a class="navbar-brand text-white" href="library.php">Our Library</a>
 <div class="d-flex flex-wrap gap-3">
 <a class="nav-link text-white" href="library.php">Books</a>
+{% if loggedIn %}
+<a class="nav-link text-white" href="index.php">Back to CMS</a>
+{% else %}
 <a class="nav-link text-white" href="login.php">Librarian login</a>
+{% endif %}
 </div>
 </div>
 </nav>
@@ -22,5 +26,4 @@
 {% block content %}{% endblock %}
 </div>
 </body>
-
 </html>

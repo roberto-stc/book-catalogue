@@ -9,7 +9,6 @@
 <button class="btn btn-primary" type="submit">Search</button>
 <a class="btn btn-outline-secondary" href="library.php">Clear</a>
 </form>
-
 {% if books|length == 0 %}
 <p class="text-muted">No books found.</p>
 {% endif %}
@@ -20,7 +19,10 @@
 <div class="card p-3 h-100">
 <h2 class="h5">{{ book.title|e }}</h2>
 <p class="mb-1">{{ book.author|e }}</p>
-<p class="text-muted small">{{ book.genre|e }}, {{ book.year|e }}</p>
+<p class="text-muted small mb-2">{{ book.genre|e }}, {{ book.year|e }}</p>
+{% if book.shelf %}
+<p class="mb-2"><strong>Shelf:</strong> {{ book.shelf|e }}</p>
+{% endif %}
 {% if book.available > 0 %}
 <span class="badge text-bg-success align-self-start">{{ book.available|e }} of {{ book.copies|e }} available</span>
 {% else %}

@@ -8,8 +8,8 @@
 <div class="card p-3">
 <div class="table-responsive">
 <table class="table table-hover align-middle mb-0">
-<thead>
 
+<thead>
 <tr>
 <th>Title</th>
 <th>Author</th>
@@ -17,6 +17,7 @@
 <th>Year</th>
 <th>Copies</th>
 <th>Available</th>
+<th>Shelf</th>
 <th>Actions</th>
 </tr>
 </thead>
@@ -36,6 +37,7 @@
 <span class="badge text-bg-secondary">None left</span>
 {% endif %}
 </td>
+<td>{{ book.shelf|e }}</td>
 <td>
 
 {% if book.available > 0 %}
